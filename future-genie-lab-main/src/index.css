@@ -1,0 +1,200 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 80% 4%;
+    --foreground: 195 60% 88%;
+
+    --card: 205 70% 6%;
+    --card-foreground: 195 60% 88%;
+
+    --popover: 205 70% 6%;
+    --popover-foreground: 195 60% 88%;
+
+    --primary: 174 100% 50%;
+    --primary-foreground: 210 80% 4%;
+
+    --secondary: 46 100% 50%;
+    --secondary-foreground: 210 80% 4%;
+
+    --muted: 200 30% 12%;
+    --muted-foreground: 197 30% 50%;
+
+    --accent: 264 100% 59%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 174 100% 50% / 0.15;
+    --input: 174 100% 50% / 0.15;
+    --ring: 174 100% 50%;
+
+    --radius: 0.5rem;
+
+    /* NextGenie custom tokens */
+    --cyan: 174 100% 50%;
+    --gold: 46 100% 50%;
+    --purple: 264 100% 59%;
+    --bg-deep: 210 80% 4%;
+    --bg-mid: 207 72% 8%;
+    --bg-surface: 204 65% 10%;
+    --text-main: 195 60% 88%;
+    --text-muted: 197 30% 50%;
+
+    --glow-cyan: 0 0 20px hsl(174 100% 50% / 0.4), 0 0 60px hsl(174 100% 50% / 0.15);
+    --glow-gold: 0 0 20px hsl(46 100% 50% / 0.4);
+    --glow-purple: 0 0 20px hsl(264 100% 59% / 0.4);
+
+    --font-display: 'Orbitron', sans-serif;
+    --font-body: 'Rajdhani', sans-serif;
+    --font-mono: 'Share Tech Mono', monospace;
+
+    --sidebar-background: 210 80% 4%;
+    --sidebar-foreground: 195 60% 88%;
+    --sidebar-primary: 174 100% 50%;
+    --sidebar-primary-foreground: 210 80% 4%;
+    --sidebar-accent: 200 30% 12%;
+    --sidebar-accent-foreground: 195 60% 88%;
+    --sidebar-border: 174 100% 50% / 0.15;
+    --sidebar-ring: 174 100% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+    overflow-x: hidden;
+  }
+}
+
+/* Scanline overlay */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: repeating-linear-gradient(0deg, transparent, transparent 2px, hsl(174 100% 50% / 0.015) 2px, hsl(174 100% 50% / 0.015) 4px);
+}
+
+/* Glitch effect */
+.glitch {
+  position: relative;
+  display: inline-block;
+  color: hsl(var(--cyan));
+}
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  font-family: var(--font-display);
+  font-weight: 900;
+}
+.glitch::before {
+  color: #ff003c;
+  left: 2px;
+  animation: glitch1 3s infinite;
+}
+.glitch::after {
+  color: hsl(var(--purple));
+  left: -2px;
+  animation: glitch2 3s infinite;
+}
+@keyframes glitch1 {
+  0%,90%,100% { clip-path: none; transform: none; }
+  92% { clip-path: polygon(0 20%,100% 20%,100% 35%,0 35%); transform: translate(-2px); }
+  94% { clip-path: polygon(0 60%,100% 60%,100% 75%,0 75%); transform: translate(2px); }
+  96% { clip-path: polygon(0 40%,100% 40%,100% 55%,0 55%); transform: translate(-1px); }
+}
+@keyframes glitch2 {
+  0%,90%,100% { clip-path: none; transform: none; }
+  93% { clip-path: polygon(0 50%,100% 50%,100% 65%,0 65%); transform: translate(2px); }
+  95% { clip-path: polygon(0 15%,100% 15%,100% 30%,0 30%); transform: translate(-2px); }
+}
+
+/* Typewriter */
+.typewriter {
+  font-family: var(--font-mono);
+  color: hsl(var(--gold));
+  border-right: 2px solid hsl(var(--gold));
+  white-space: nowrap;
+  overflow: hidden;
+  width: 0;
+  animation: type 3s steps(40) 0.8s forwards, blink 0.8s step-end infinite;
+}
+@keyframes type { to { width: 100%; } }
+@keyframes blink { 50% { border-color: transparent; } }
+
+/* Shine on buttons */
+.shine-effect {
+  position: relative;
+  overflow: hidden;
+}
+.shine-effect::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  animation: shine 2.5s infinite;
+}
+@keyframes shine { to { left: 200%; } }
+
+/* Neon line */
+.neon-line {
+  width: 80px;
+  height: 2px;
+  margin: 0.8rem auto 0;
+  background: linear-gradient(90deg, hsl(var(--cyan)), hsl(var(--purple)), hsl(var(--gold)));
+  border-radius: 2px;
+  box-shadow: 0 0 10px hsl(174 100% 50% / 0.5);
+  animation: lineGlow 2s ease infinite alternate;
+}
+@keyframes lineGlow {
+  to { box-shadow: 0 0 25px hsl(174 100% 50% / 0.8), 0 0 5px hsl(264 100% 59% / 0.6); }
+}
+
+/* Robot float */
+@keyframes robotFloat {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-18px); }
+}
+
+/* Ring pulse */
+@keyframes ringPulse {
+  0%,100% { opacity: 0.6; transform: translateX(-50%) scaleX(1); }
+  50% { opacity: 1; transform: translateX(-50%) scaleX(1.2); }
+}
+
+/* Particle float */
+@keyframes particleFloat {
+  0% { opacity: 0; transform: translateY(100vh) scale(0); }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-10vh) scale(1.5); }
+}
+
+/* Dot pulse */
+@keyframes dotPulse {
+  0%,100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.5); opacity: 0.4; }
+}
+
+/* Scanline on cards */
+@keyframes scanLine {
+  0% { opacity: 0; left: -100%; }
+  50% { opacity: 1; }
+  100% { opacity: 0; left: 100%; }
+}
